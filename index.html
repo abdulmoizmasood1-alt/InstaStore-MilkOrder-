@@ -23,7 +23,7 @@ textarea,input,select{width:100%;min-height:44px;padding:10px 12px;border:1.5px 
 textarea{min-height:150px;resize:vertical;display:block}
 label{font-weight:700;display:block;margin-bottom:6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two input,.two select{height:48px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #ask .card{background:var(--go);color:#14183a}#ask button{background:#fff}#ask button.q{background:none}
 #ask .pick button[aria-pressed=true]{background:#14183a;color:#fff}#ask label{margin-top:10px}#ask input{background:#fff;color:#14183a}
 .it{display:grid;grid-template-columns:minmax(0,1fr) 44px 64px 44px;gap:6px;align-items:center;padding:5px 0}
@@ -43,8 +43,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 </div>
 <div id="ask"></div>
 <div class="card two">
-<div><label for="date">Milk delivery date</label><input id="date" type="date"></div>
-<div><label for="day">Yogurt day</label><select id="day"><option value="">Blank</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+<div><label for="date">Delivery date</label><input id="date" type="date"></div>
+<div><label for="day">Delivery day</label><select id="day"><option value="">Blank</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
 </div>
 <div class="card"><h2 id="oh">In this order</h2><div id="order"></div>
 <div class="row"><button id="new" class="q">Add a new item</button></div>
@@ -213,7 +213,8 @@ $('fill').onclick=()=>{
 $('new').onclick=()=>{asks.unshift({isNew:true,text:'',name:'',options:[],col:0,qty:null});draw();$('ask').scrollIntoView({block:'start'});$('nn0').focus()};
 $('clear').onclick=()=>{if(count())last=qty;qty={};asks=[];$('msg').value=$('date').value=$('day').value='';$('say').textContent='';draw()};
 $('last').onclick=()=>{qty=has(last);draw()};
-$('date').onchange=$('day').onchange=draw;
+$('date').onchange=()=>{const [y,m,d]=$('date').value.split('-');$('day').value=y?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(y,m-1,d).getDay()]:'';draw()};
+$('day').onchange=draw;
 const start=s=>{
  let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  EXTRA=(s&&s.extra)||(o&&o.extra)||[];
